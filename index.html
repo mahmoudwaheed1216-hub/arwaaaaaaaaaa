@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170b12">
+  <title>Our Love Story — Arwa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="gate-body">
+  <div class="ambient"></div>
+  <main class="gate">
+    <div class="gate-photo gate-decoration rose-first-page">
+      <img src="assets/rose-first-page.jpg" alt="الورد">
+      <div class="envelope-label">A little surprise<br>for Arwa</div>
+    </div>
+
+    <section class="gate-card">
+      <p class="eyebrow">A little world made for you</p>
+      <h1>Our Love<br><span>Story</span></h1>
+      <p class="gate-subtitle">إلى أروى… قبل ما تكملي، فيه باب صغير مستخبي هنا. ❤️</p>
+
+      <button class="primary-btn" id="openBtn">
+        <span>افتحي حكايتنا</span>
+        <span class="btn-heart">♥</span>
+      </button>
+
+    </section>
+  </main>
+
+  <div class="modal hidden" id="lockModal" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="modal-card">
+      <button class="close-btn" id="closeBtn" aria-label="إغلاق">×</button>
+      <div class="lock-icon">🔐</div>
+      <p class="eyebrow">Private little door</p>
+      <h2 id="lockTitle">مفتاح الحكاية</h2>
+      <p>اكتبي التاريخ… يمكن تفتكريه أكتر مني. 😂❤️</p>
+
+      <form id="unlockForm">
+        <input id="password" type="password" inputmode="numeric" autocomplete="off"
+          placeholder="التاريخ" aria-label="كلمة المرور" required>
+        <button class="primary-btn" type="submit">افتحي الباب ✨</button>
+      </form>
+
+      <p class="error" id="error" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="gate.js"></script>
+<audio id="siteMusic" preload="auto" autoplay loop src="assets/maaya-bahaa-sultan.mp3"></audio>
+<script>
+const siteMusic=document.getElementById("siteMusic");
+const tryMusic=()=>siteMusic.play().catch(()=>{});
+tryMusic();
+document.addEventListener("pointerdown",tryMusic,{once:true});
+document.addEventListener("keydown",tryMusic,{once:true});
+</script>
+</body>
+</html>
